@@ -1,126 +1,1467 @@
 
-<!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <title>Halima's BioData</title>
-  <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #fdf2f8;
-      color: #333333;
-      margin: 0;
-      padding: 30px 15px;
-      display: flex;
-      justify-content: center;
-    }
-    .card {
-      background-color: #ffffff;
-      max-width: 620px;
-      width: 100%;
-      padding: 30px;
-      border-radius: 18px;
-      box-shadow: 0 10px 25px rgba(214, 51, 132, 0.12);
-      text-align: center;
-    }
-    h1 {
-      color: #d63384;
-      margin-bottom: 5px;
-      font-size: 28px;
-    }
-    .subtitle {
-      color: #777777;
-      font-size: 15px;
-      margin-bottom: 20px;
-    }
-    img {
-      width: 240px;
-      height: 240px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 5px solid #f8bbd0;
-      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
-      margin-bottom: 25px;
-    }
-    h2 {
-      color: #c2185b;
-      text-align: left;
-      border-bottom: 2px solid #fce4ec;
-      padding-bottom: 6px;
-      margin-top: 25px;
-      font-size: 20px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 15px;
-      text-align: left;
-    }
-    th, td {
-      padding: 12px 15px;
-      border: 1px solid #f8bbd0;
-    }
-    th {
-      background-color: #d63384;
-      color: #ffffff;
-      width: 35%;
-    }
-    tr:nth-child(even) {
-      background-color: #fff5f8;
-    }
-    ul {
-      text-align: left;
-      line-height: 1.9;
-      background-color: #fff5f8;
-      padding: 15px 35px;
-      border-radius: 12px;
-      border-left: 5px solid #d63384;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halimatus Sadia | Form: Shapla | Roll: 608 — Redwan Method Style Hub</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter, Hind Siliguri (for clean Bengali), & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Crisp Educational & Hobby Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+                        bengali: ['Hind Siliguri', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        lavender: {
+                            50: '#faf7ff',
+                            100: '#f3ebff',
+                            200: '#e9d8ff',
+                            300: '#d6b8ff',
+                            400: '#bc8aff',
+                            500: '#9f5afd',
+                            600: '#8638ed',
+                            700: '#7226d1',
+                            800: '#5f22aa',
+                            900: '#4e1d89',
+                            950: '#1b0b33',
+                        },
+                        sunset: {
+                            gold: '#fbbf24',
+                            rose: '#fb7185',
+                            peach: '#fdba74',
+                            midnight: '#0f091d',
+                            card: '#19112c',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 3s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 15px rgba(188, 138, 255, 0.25)' },
+                            '100%': { boxShadow: '0 0 30px rgba(251, 191, 36, 0.45)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for 3D Card Flips, Glassmorphism, & Theme Accents -->
+    <style>
+        :root {
+            --bg-primary: #0f091d;
+            --bg-secondary: #19112c;
+            --accent-main: #bc8aff;
+            --accent-secondary: #fbbf24;
+            --border-glow: rgba(188, 138, 255, 0.25);
+        }
+
+        body.theme-gold {
+            --bg-primary: #120d18;
+            --bg-secondary: #1f1628;
+            --accent-main: #fbbf24;
+            --accent-secondary: #f472b6;
+            --border-glow: rgba(251, 191, 36, 0.3);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: #f8fafc;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-nav {
+            background: rgba(15, 9, 29, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-glow);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(25, 17, 44, 0.85), rgba(18, 11, 34, 0.92));
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glow);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-main);
+            box-shadow: 0 18px 36px -12px rgba(159, 90, 253, 0.28);
+        }
+
+        /* Gradient Text */
+        .text-gradient-lavender {
+            background: linear-gradient(135deg, #e9d8ff 0%, #bc8aff 45%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.theme-gold .text-gradient-lavender {
+            background: linear-gradient(135deg, #fef08a 0%, #fbbf24 50%, #fb7185 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 3D Flashcard Flip Animation */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f091d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #5f22aa;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9f5afd;
+        }
+
+        /* Ambient Background Orbs */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(95px);
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.45;
+        }
+    </style>
 </head>
-<body>
+<body class="antialiased selection:bg-lavender-500 selection:text-white">
 
-  <div class="card">
-    <h1>My BioData</h1>
-    <p class="subtitle">Student Profile & Personal Information</p>
+    <!-- Ambient Decorative Lighting Orbs -->
+    <div class="ambient-orb w-96 h-96 bg-lavender-700 top-[-6rem] left-[-6rem]"></div>
+    <div class="ambient-orb w-[30rem] h-[30rem] bg-amber-500/25 bottom-[10%] right-[-8rem]"></div>
+    <div class="ambient-orb w-80 h-80 bg-rose-500/20 top-[45%] left-[35%]"></div>
 
-    <!-- ছবি যুক্ত করার অংশ -->
-    <img src="cat.jpg" alt="Profile Picture">
+    <!-- ===================================================================== -->
+    <!-- 1. STICKY GLASSMORPHIC NAVIGATION BAR                                 -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand & Student Identity Badge -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-lavender-500 via-purple-600 to-amber-400 p-[2px] shadow-lg group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-sunset-midnight rounded-[14px] flex items-center justify-center">
+                            <span class="font-serif font-bold text-lg text-lavender-200">HS</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-base sm:text-lg tracking-tight text-white">Halimatus Sadia</span>
+                            <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-lavender-500/20 text-lavender-200 border border-lavender-400/30">
+                                Roll: 608
+                            </span>
+                        </div>
+                        <p class="text-xs text-lavender-300/80 font-medium">Form: Shapla • Redwan Method Hub</p>
+                    </div>
+                </a>
 
-    <!-- টেবিল (Table) অংশ -->
-    <h2>Student Information</h2>
-    <table>
-      <tr>
-        <th>Field</th>
-        <th>Details</th>
-      </tr>
-      <tr>
-        <td><strong>Name</strong></td>
-        <td>Halima</td>
-      </tr>
-      <tr>
-        <td><strong>Class</strong></td>
-        <td>11</td>
-      </tr>
-      <tr>
-        <td><strong>Roll</strong></td>
-        <td>608</td>
-      </tr>
-      <tr>
-        <td><strong>Form / Section</strong></td>
-        <td>Shapla</td>
-      </tr>
-    </table>
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-1 bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
+                    <a href="#home" class="px-4 py-1.5 rounded-full text-sm font-medium text-lavender-100 hover:bg-lavender-500/20 hover:text-white transition">Home</a>
+                    <a href="#profile" class="px-4 py-1.5 rounded-full text-sm font-medium text-lavender-100 hover:bg-lavender-500/20 hover:text-white transition">Academic Profile</a>
+                    <a href="#gallery" class="px-4 py-1.5 rounded-full text-sm font-medium text-lavender-100 hover:bg-lavender-500/20 hover:text-white transition">Hobbies & Cats</a>
+                    <a href="#redwan-lab" class="px-4 py-1.5 rounded-full text-sm font-medium text-lavender-100 hover:bg-lavender-500/20 hover:text-white transition">Redwan Method Lab</a>
+                    <a href="#goals" class="px-4 py-1.5 rounded-full text-sm font-medium text-lavender-100 hover:bg-lavender-500/20 hover:text-white transition">Study Goals</a>
+                </nav>
 
-    <!-- লিস্ট (List) অংশ -->
-    <h2>My Hobbies & Interests</h2>
-    <ul>
-      <li>Reading storybooks and poems</li>
-      <li>Learning HTML and Web Design</li>
-      <li>Drawing and creative arts</li>
-      <li>Loving cute cats and pets</li>
-    </ul>
-  </div>
+                <!-- Theme Switcher & Mobile Menu Toggle -->
+                <div class="flex items-center gap-2.5">
+                    <button id="themeToggleBtn" onclick="toggleAccentTheme()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-medium text-lavender-100 transition active:scale-95" title="Switch Theme Accent">
+                        <i id="themeIcon" class="fa-solid fa-moon text-amber-300"></i>
+                        <span id="themeLabel" class="hidden sm:inline">Lavender Sunset</span>
+                    </button>
 
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-lavender-100 border border-white/15" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden lg:hidden px-4 pb-5 pt-2 border-t border-white/10 bg-sunset-midnight/95 space-y-2">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-lavender-100 hover:bg-lavender-500/20">Home</a>
+            <a href="#profile" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-lavender-100 hover:bg-lavender-500/20">Academic Profile (Shapla • 608)</a>
+            <a href="#gallery" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-lavender-100 hover:bg-lavender-500/20">Hobbies & Cute Cats Gallery</a>
+            <a href="#redwan-lab" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-lavender-100 hover:bg-lavender-500/20">Redwan Method Study & Quiz</a>
+            <a href="#goals" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-lavender-100 hover:bg-lavender-500/20">Daily Study Goal Tracker</a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION (REDWAN METHOD EDUCATIONAL & AESTHETIC HUB)           -->
+    <!-- ===================================================================== -->
+    <section id="home" class="relative pt-10 pb-20 lg:pt-16 lg:pb-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Welcome, Student ID Card & Typing Passions -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Educational Method Pill -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-lavender-500/15 border border-lavender-400/30 text-lavender-200 text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                        <span class="font-bengali">রেডওয়ান মেথড স্টাইল ডিজিটাল পোর্টফোলিও ও লার্নিং হাব</span>
+                    </div>
+
+                    <!-- Main Title -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15]">
+                        Welcome to <br>
+                        <span class="text-gradient-lavender">Halimatus Sadia's</span> <br>
+                        Creative & Study World
+                    </h1>
+
+                    <!-- Dynamic Typing Subtitle -->
+                    <div class="flex items-center gap-2 text-lg sm:text-xl text-lavender-200/90 font-medium h-8">
+                        <i class="fa-solid fa-sparkles text-amber-400"></i>
+                        <span>Passionate about:</span>
+                        <span id="typingText" class="text-amber-300 font-semibold border-r-2 border-amber-400 pr-1"></span>
+                    </div>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Assalamu Alaikum! I am <strong class="text-white">Halimatus Sadia</strong> from <strong class="text-lavender-300">Form: Shapla</strong> (Roll: <strong class="text-amber-300">608</strong>). Inspired by structured smart-learning techniques like the <em>Redwan Method</em>, this interactive space brings together my academic notes, web design practice, aesthetic study dreams, and love for adorable cats.
+                    </p>
+
+                    <!-- Official Student Identity Card Widget -->
+                    <div class="glass-card rounded-3xl p-5 sm:p-6 max-w-xl animate-glow">
+                        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-lavender-600 to-amber-400 flex items-center justify-center text-white text-xl shadow-md">
+                                    <i class="fa-solid fa-id-card-clip"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-widest text-amber-300 font-bold">Verified Student Portfolio</span>
+                                    <h2 class="text-lg font-bold text-white">Student Academic Identity</h2>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                                <i class="fa-solid fa-circle-check mr-1"></i> Active Learner
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3 text-center sm:text-left">
+                            <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                                <p class="text-[11px] uppercase tracking-wider text-lavender-300">Student Name</p>
+                                <p class="text-sm sm:text-base font-bold text-white mt-0.5">Halimatus Sadia</p>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                                <p class="text-[11px] uppercase tracking-wider text-lavender-300">Form / Section</p>
+                                <p class="text-sm sm:text-base font-bold text-amber-300 mt-0.5">Shapla 🪷</p>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                                <p class="text-[11px] uppercase tracking-wider text-lavender-300">Class Roll</p>
+                                <p class="text-sm sm:text-base font-bold text-lavender-200 mt-0.5">#608</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#redwan-lab" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-lavender-600 to-purple-600 hover:from-lavender-500 hover:to-purple-500 text-white font-semibold shadow-lg shadow-lavender-600/30 flex items-center gap-2.5 transition transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>Start Learning & Quiz</span>
+                        </a>
+                        <a href="#gallery" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-lavender-100 font-semibold flex items-center gap-2.5 transition transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-cat text-amber-300"></i>
+                            <span>Explore Cat & Hobby Gallery</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Uploaded Dream Life Aesthetic Hero Frame -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md lg:max-w-none animate-float">
+                        <!-- Decorative Glow Behind Frame -->
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-lavender-500 via-rose-400 to-amber-300 rounded-[2.2rem] blur-xl opacity-45"></div>
+                        
+                        <!-- Main Image Card -->
+                        <div class="relative glass-card rounded-[2rem] p-3.5 shadow-2xl">
+                            <div class="relative overflow-hidden rounded-[1.5rem] aspect-[3/4]">
+                                <!-- Uploaded Hero Image: Visualize Your Future Self 🌙 _ Dream Life Aesthetic -->
+                                <img 
+                                    src="Visualize Your Future Self 🌙 _ Dream Life Aesthetic.jfif" 
+                                    alt="Halimatus Sadia Dream Life Lavender Study Sunset Aesthetic" 
+                                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=85';"
+                                    class="w-full h-full object-cover transform hover:scale-105 transition duration-700"
+                                >
+                                
+                                <!-- Gradient Overlay Caption -->
+                                <div class="absolute inset-0 bg-gradient-to-t from-sunset-midnight via-transparent to-transparent opacity-90"></div>
+                                
+                                <!-- Top Floating Tag -->
+                                <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+                                    <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-sunset-midnight/75 backdrop-blur-md text-lavender-200 border border-lavender-400/30">
+                                        🌙 Visualize Your Future Self
+                                    </span>
+                                    <button onclick="openLightbox('Visualize Your Future Self 🌙 _ Dream Life Aesthetic.jfif', 'Dream Life Lavender Sunset Study Desk', 'My favorite aesthetic inspiration: cozy lavender sweater, sunset skyline, journaling & peaceful focus.')" class="w-9 h-9 rounded-full bg-sunset-midnight/75 backdrop-blur-md text-white hover:bg-lavender-600 flex items-center justify-center border border-white/20 transition" title="Expand Image">
+                                        <i class="fa-solid fa-expand text-xs"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Bottom Caption inside Hero Image -->
+                                <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-sunset-midnight/80 backdrop-blur-md border border-white/15">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-xs text-amber-300 font-semibold">Dream Study Vibe • Roll 608</p>
+                                            <p class="text-sm font-bold text-white mt-0.5">Lavender Sunset & Focused Mind</p>
+                                        </div>
+                                        <div class="flex -space-x-2">
+                                            <span class="w-8 h-8 rounded-full bg-lavender-600 flex items-center justify-center text-xs border-2 border-sunset-midnight">📚</span>
+                                            <span class="w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center text-xs border-2 border-sunset-midnight">🐱</span>
+                                            <span class="w-8 h-8 rounded-full bg-rose-500 flex items-center justify-center text-xs border-2 border-sunset-midnight">💻</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. ABOUT & ACADEMIC PROFILE (FORM: SHAPLA, ROLL: 608)                 -->
+    <!-- ===================================================================== -->
+    <section id="profile" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-lavender-500/15 text-lavender-300 border border-lavender-400/30">
+                    Academic Profile & Daily Routine
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+                    About <span class="text-gradient-lavender">Halimatus Sadia</span>
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base">
+                    Representing <strong>Form: Shapla</strong> with Roll <strong>608</strong> — combining disciplined study habits, creative journaling, and modern ICT web development.
+                </p>
+            </div>
+
+            <!-- 4 Bento Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Card 1: Form & Roll Info -->
+                <div class="glass-card rounded-3xl p-6 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-lavender-500/20 border border-lavender-400/30 flex items-center justify-center text-lavender-300 text-xl">
+                        <i class="fa-solid fa-school"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Form Shapla • 608</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Proud student of Form <span class="text-amber-300 font-semibold">Shapla</span> (Water Lily — symbolizing purity & growth), bearing Roll <span class="text-lavender-300 font-semibold">608</span>. Always curious to learn new concepts deeply.
+                    </p>
+                    <div class="pt-2 flex items-center gap-2 text-xs text-lavender-300 font-medium">
+                        <i class="fa-solid fa-star text-amber-400"></i>
+                        <span>Dedicated & Curious Learner</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Redwan Method Inspiration -->
+                <div class="glass-card rounded-3xl p-6 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300 text-xl">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Smart Study Method</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Following the <span class="text-amber-300 font-semibold">Redwan Method</span> philosophy: breaking hard topics into visual notes, active recall flashcards, and hands-on HTML/ICT projects.
+                    </p>
+                    <div class="pt-2 flex items-center gap-2 text-xs text-amber-300 font-medium">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Concept > Memorization</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Web Design & ICT -->
+                <div class="glass-card rounded-3xl p-6 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-400/30 flex items-center justify-center text-rose-300 text-xl">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">HTML & Creative Coding</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Building responsive web pages with clean HTML5, modern CSS styling, and interactive JavaScript logic to turn imagination into digital reality.
+                    </p>
+                    <div class="pt-2 flex items-center gap-2 text-xs text-rose-300 font-medium">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        <span>ICT Chapter 4 Enthusiast</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Cat Lover & Dreamer -->
+                <div class="glass-card rounded-3xl p-6 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 text-xl">
+                        <i class="fa-solid fa-paw"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Cats, Books & Sunset</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Outside study hours, I love spending time with cute cats, journaling by fairy lights, reading storybooks, and enjoying lavender evening skies.
+                    </p>
+                    <div class="pt-2 flex items-center gap-2 text-xs text-emerald-300 font-medium">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Aesthetic Lifestyle & Peace</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Study Routine Timeline Strip -->
+            <div class="mt-10 glass-card rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-clock text-amber-400"></i>
+                            <span>Halimatus Sadia's Ideal Study & Hobby Rhythm</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Balanced schedule for academic excellence in Form Shapla & personal creativity</p>
+                    </div>
+                    <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-lavender-500/20 text-lavender-200 border border-lavender-400/30 self-start">
+                        Pomodoro 50/10 Focus System
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                        <span class="text-xs font-bold text-amber-300">06:00 AM — Morning Glow</span>
+                        <h4 class="font-bold text-white mt-1">Fresh Revision & Fajr</h4>
+                        <p class="text-xs text-slate-300 mt-1">Reviewing key formulas, vocabulary, and planning daily goals.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                        <span class="text-xs font-bold text-lavender-300">08:00 AM — Academic Hours</span>
+                        <h4 class="font-bold text-white mt-1">Form Shapla Classes</h4>
+                        <p class="text-xs text-slate-300 mt-1">Active class participation, neat note-taking, and collaborative learning.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                        <span class="text-xs font-bold text-rose-300">05:30 PM — Sunset & Cats</span>
+                        <h4 class="font-bold text-white mt-1">Golden Hour Relaxation</h4>
+                        <p class="text-xs text-slate-300 mt-1">Playing with cats, sipping tea, and watching the purple sunset sky.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                        <span class="text-xs font-bold text-emerald-300">08:00 PM — Deep Focus</span>
+                        <h4 class="font-bold text-white mt-1">ICT Coding & Journaling</h4>
+                        <p class="text-xs text-slate-300 mt-1">Practicing HTML/CSS web design and writing gratitude journals.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. MY HOBBIES & CUTE CATS AESTHETIC GALLERY (FILTERABLE + LIGHTBOX)   -->
+    <!-- ===================================================================== -->
+    <section id="gallery" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header -->
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                    Visual Moodboard & Hobbies
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+                    Cute Cats, <span class="text-gradient-lavender">Aesthetic Study</span> & Hobbies
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base">
+                    Click any category filter below or tap an image to view it in full aesthetic lightbox mode!
+                </p>
+            </div>
+
+            <!-- Interactive Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10" id="galleryFilters">
+                <button onclick="filterGallery('all', this)" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-lavender-600 text-white shadow-lg shadow-lavender-600/30 transition">
+                    ✨ All Vibes (9)
+                </button>
+                <button onclick="filterGallery('cats', this)" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/15 text-lavender-100 border border-white/10 transition">
+                    🐱 Cute Cats
+                </button>
+                <button onclick="filterGallery('study', this)" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/15 text-lavender-100 border border-white/10 transition">
+                    🌙 Study Aesthetic
+                </button>
+                <button onclick="filterGallery('books', this)" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/15 text-lavender-100 border border-white/10 transition">
+                    📖 Books & Journaling
+                </button>
+                <button onclick="filterGallery('coding', this)" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/15 text-lavender-100 border border-white/10 transition">
+                    💻 Coding & Art
+                </button>
+            </div>
+
+            <!-- Gallery Grid (Populated & Managed cleanly) -->
+            <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Item 1: Uploaded Hero Image Featured in Gallery -->
+                <div class="gallery-item glass-card rounded-3xl overflow-hidden group cursor-pointer" data-category="study" onclick="openLightbox('Visualize Your Future Self 🌙 _ Dream Life Aesthetic.jfif', 'Visualize Your Future Self — Lavender Desk', 'Uploaded Inspiration: Cozy purple sweater, glowing candle, open notebooks, and a magical sunset skyline.')">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <img src="Visualize Your Future Self 🌙 _ Dream Life Aesthetic.jfif" alt="Dream Life Lavender Desk" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=800&q=80';" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold bg-lavender-600/90 text-white backdrop-blur-md">Featured Inspiration</span>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-white text-base">Dream Life Lavender Desk</h3>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-lavender-300 text-xs"></i>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-1.5">Sunset skyline, floral journal notes & peaceful study vibes.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2: Cute Fluffy Kitten -->
+                <div class="gallery-item glass-card rounded-3xl overflow-hidden group cursor-pointer" data-category="cats" onclick="openLightbox('https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1000&q=85', 'Curious Whiskers & Golden Eyes', 'My absolute favorite hobby: spending peaceful afternoons with adorable, playful cats!')">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80" alt="Cute Cat Portrait" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/90 text-slate-950 backdrop-blur-md">🐱 Cute Cats</span>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-white text-base">Curious Whiskers & Golden Eyes</h3>
+                            <i class="fa-solid fa-heart text-rose-400 text-xs"></i>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-1.5">Every study break becomes 10x happier with a purring kitty nearby.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3: Aesthetic Books & Coffee -->
+                <div class="gallery-item glass-card rounded-3xl overflow-hidden group cursor-pointer" data-category="books" onclick="openLightbox('https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1000&q=85', 'Storybooks & Aesthetic Journaling', 'Collecting inspiring quotes, sketching flowers, and reading classic literature.')">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80" alt="Books and Journaling" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold bg-rose-500/90 text-white backdrop-blur-md">📖 Books & Notes</span>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-white text-base">Storybooks & Aesthetic Journaling</h3>
+                            <i class="fa-solid fa-book-open text-amber-300 text-xs"></i>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-1.5">Handwritten aesthetic notes and creative mind-mapping.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4: Sleepy Cozy Kitten -->
+                <div class="gallery-item glass-card rounded-3xl overflow-hidden group cursor-pointer" data-category="cats" onclick="openLightbox('https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=1000&q=85', 'Soft Purrs & Cozy Nap Time', 'Fluffy feline friend curled up in warm sunlight — pure serotonin!')">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=80" alt="Fluffy Ginger Cat" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/90 text-slate-950 backdrop-blur-md">🐱 Cute Cats</span>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-white text-base">Soft Purrs & Cozy Nap Time</h3>
+                            <i class="fa-solid fa-paw text-amber-300 text-xs"></i>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-1.5">Fluffy companions that make every afternoon cozy and bright.</p>
+                    </div>
+                </div>
+
+                <!-- Item 5: Coding & Web Design Setup -->
+                <div class="gallery-item glass-card rounded-3xl overflow-hidden group cursor-pointer" data-category="coding" onclick="openLightbox('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=85', 'HTML, CSS & Creative Web Lab', 'Building modern educational websites inspired by Redwan Method.')">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" alt="Coding Screen Aesthetic" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold bg-purple-600/90 text-white backdrop-blur-md">💻 Coding & ICT</span>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-white text-base">HTML, CSS & Creative Web Lab</h3>
+                            <i class="fa-solid fa-code text-lavender-300 text-xs"></i>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-1.5">Turning clean code into interactive digital experiences.</p>
+                    </div>
+                </div>
+
+                <!-- Item 6: Pastel Kitten -->
+                <div class="gallery-item glass-card rounded-3xl overflow-hidden group cursor-pointer" data-category="cats" onclick="openLightbox('https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=1000&q=85', 'Cool Kitty Study Supervisor', 'When your cat insists on supervising your ICT homework!')">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=800&q=80" alt="Cute Cat with Glasses" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/90 text-slate-950 backdrop-blur-md">🐱 Cute Cats</span>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-white text-base">Cool Kitty Study Supervisor</h3>
+                            <i class="fa-solid fa-glasses text-amber-300 text-xs"></i>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-1.5">Professor Meow checking Roll 608's HTML tags!</p>
+                    </div>
+                </div>
+
+                <!-- Item 7: Evening Study Desk -->
+                <div class="gallery-item glass-card rounded-3xl overflow-hidden group cursor-pointer" data-category="study" onclick="openLightbox('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1000&q=85', 'Focused Exam Prep & Mind Maps', 'Organized study sessions with colorful highlighters and clear goals.')">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80" alt="Study Desk Notes" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold bg-lavender-600/90 text-white backdrop-blur-md">🌙 Study Aesthetic</span>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-white text-base">Focused Exam Prep & Mind Maps</h3>
+                            <i class="fa-solid fa-pen-nib text-lavender-300 text-xs"></i>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-1.5">Structured summary sheets for Form Shapla subjects.</p>
+                    </div>
+                </div>
+
+                <!-- Item 8: Lavender Twilight Sky -->
+                <div class="gallery-item glass-card rounded-3xl overflow-hidden group cursor-pointer" data-category="books" onclick="openLightbox('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=85', 'Dream Library & Quiet Wonder', 'Surrounded by endless stories, science wonders, and timeless knowledge.')">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80" alt="Aesthetic Library" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold bg-rose-500/90 text-white backdrop-blur-md">📖 Books & Notes</span>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-white text-base">Dream Library & Quiet Wonder</h3>
+                            <i class="fa-solid fa-bookmark text-rose-300 text-xs"></i>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-1.5">Every page opens a new window to the future.</p>
+                    </div>
+                </div>
+
+                <!-- Item 9: Digital Art & Design -->
+                <div class="gallery-item glass-card rounded-3xl overflow-hidden group cursor-pointer" data-category="coding" onclick="openLightbox('https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1000&q=85', 'Pastel Painting & Creative Art', 'Expressing imagination through watercolor palettes and UI design.')">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" alt="Art Palette" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold bg-purple-600/90 text-white backdrop-blur-md">🎨 Art & Design</span>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-white text-base">Pastel Painting & Creative Art</h3>
+                            <i class="fa-solid fa-palette text-amber-300 text-xs"></i>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-1.5">Blending lavender, rose, and gold hues on canvas and screen.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. REDWAN METHOD STYLE INTERACTIVE STUDY & QUIZ CORNER                -->
+    <!-- ===================================================================== -->
+    <section id="redwan-lab" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-lavender-500/20 text-lavender-200 border border-lavender-400/30 font-bengali">
+                    রেডওয়ান মেথড • Smart ICT & HTML Learning Corner
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+                    Interactive <span class="text-gradient-lavender">Flashcards & Live Quiz</span>
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base">
+                    Just like the <strong>Redwan Method</strong> makes complex ICT & Web Design easy to master, flip the flashcards below to revise HTML concepts and test yourself in the live quiz!
+                </p>
+            </div>
+
+            <!-- Part A: 3D Flip Flashcards (Click to Flip) -->
+            <div class="mb-16">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-amber-400"></i>
+                        <span>Smart ICT Concept Flashcards (Tap Card to Flip)</span>
+                    </h3>
+                    <span class="text-xs text-lavender-300">Chapter 4: Web Design & HTML</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Flashcard 1 -->
+                    <div class="flip-card h-60 perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <!-- Front -->
+                            <div class="flip-card-front glass-card rounded-3xl p-6 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-lavender-500/20 text-lavender-300">Card #01</span>
+                                    <i class="fa-solid fa-rotate text-slate-400 text-sm"></i>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-xs uppercase tracking-wider text-amber-300 font-semibold mb-2">HTML Fundamentals</p>
+                                    <h4 class="text-xl font-bold text-white">What does HTML stand for & what is its role?</h4>
+                                </div>
+                                <p class="text-center text-xs text-lavender-300/80">Tap to reveal answer →</p>
+                            </div>
+                            <!-- Back -->
+                            <div class="flip-card-back rounded-3xl p-6 bg-gradient-to-br from-lavender-700 to-purple-900 border border-lavender-300/40 flex flex-col justify-between shadow-xl">
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Answer:</span>
+                                <p class="text-sm text-white leading-relaxed">
+                                    <strong>HyperText Markup Language</strong>. It creates the core skeleton and structure of every webpage using semantic tags like <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, and <code>&lt;img&gt;</code>.
+                                </p>
+                                <p class="text-xs text-lavender-200 text-right">Halimatus Sadia • Roll 608</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flashcard 2 -->
+                    <div class="flip-card h-60 perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <!-- Front -->
+                            <div class="flip-card-front glass-card rounded-3xl p-6 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300">Card #02</span>
+                                    <i class="fa-solid fa-rotate text-slate-400 text-sm"></i>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-xs uppercase tracking-wider text-lavender-300 font-semibold mb-2">Hyperlinks & Images</p>
+                                    <h4 class="text-xl font-bold text-white">Which attribute sets the destination URL in an &lt;a&gt; tag?</h4>
+                                </div>
+                                <p class="text-center text-xs text-lavender-300/80">Tap to reveal answer →</p>
+                            </div>
+                            <!-- Back -->
+                            <div class="flip-card-back rounded-3xl p-6 bg-gradient-to-br from-amber-600 to-rose-800 border border-amber-300/40 flex flex-col justify-between shadow-xl">
+                                <span class="text-xs font-bold uppercase tracking-wider text-yellow-200">Answer:</span>
+                                <p class="text-sm text-white leading-relaxed">
+                                    The <strong><code>href</code></strong> attribute (Hypertext Reference)! For example: <br>
+                                    <code class="bg-black/30 px-2 py-1 rounded text-xs mt-1 inline-block">&lt;a href="https://example.com"&gt;Visit&lt;/a&gt;</code>
+                                </p>
+                                <p class="text-xs text-amber-100 text-right">Redwan Method Quick Tip</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flashcard 3 -->
+                    <div class="flip-card h-60 perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <!-- Front -->
+                            <div class="flip-card-front glass-card rounded-3xl p-6 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300">Card #03</span>
+                                    <i class="fa-solid fa-rotate text-slate-400 text-sm"></i>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold mb-2">Empty / Void Tags</p>
+                                    <h4 class="text-xl font-bold text-white">Why doesn't the &lt;img&gt; or &lt;br&gt; tag need a closing tag?</h4>
+                                </div>
+                                <p class="text-center text-xs text-lavender-300/80">Tap to reveal answer →</p>
+                            </div>
+                            <!-- Back -->
+                            <div class="flip-card-back rounded-3xl p-6 bg-gradient-to-br from-indigo-700 to-lavender-900 border border-indigo-300/40 flex flex-col justify-between shadow-xl">
+                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Answer:</span>
+                                <p class="text-sm text-white leading-relaxed">
+                                    They are <strong>Empty (Void) Elements</strong>! They do not wrap inner text content; instead, they embed media or create line breaks directly via attributes.
+                                </p>
+                                <p class="text-xs text-indigo-200 text-right">Form Shapla • ICT Note</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Part B: Interactive Live ICT & Web Design MCQ Quiz -->
+            <div class="glass-card rounded-[2rem] p-6 sm:p-10 max-w-4xl mx-auto">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Redwan Method Live Practice Test</span>
+                        <h3 class="text-2xl font-bold text-white mt-1">ICT & HTML Knowledge Quiz</h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="quizProgressBadge" class="px-4 py-1.5 rounded-full text-xs font-bold bg-lavender-500/20 text-lavender-200 border border-lavender-400/30">
+                            Question 1 of 5
+                        </span>
+                        <span id="quizScoreBadge" class="px-4 py-1.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                            Score: 0
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Active Quiz Container -->
+                <div id="quizActiveArea" class="space-y-6">
+                    <h4 id="quizQuestionText" class="text-lg sm:text-xl font-bold text-white leading-snug">
+                        Loading question...
+                    </h4>
+
+                    <!-- Options List -->
+                    <div id="quizOptionsContainer" class="grid grid-cols-1 gap-3.5">
+                        <!-- Options injected via JS -->
+                    </div>
+
+                    <!-- Explanation Box (Hidden until answered) -->
+                    <div id="quizFeedbackBox" class="hidden p-4 rounded-2xl border text-sm leading-relaxed">
+                        <!-- Feedback injected via JS -->
+                    </div>
+
+                    <!-- Next Button -->
+                    <div class="flex items-center justify-between pt-2">
+                        <p class="text-xs text-slate-400">Select an option to check instant explanation</p>
+                        <button id="nextQuizBtn" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-xl bg-gradient-to-r from-lavender-600 to-purple-600 hover:from-lavender-500 hover:to-purple-500 text-white font-semibold text-sm shadow-lg transition">
+                            Next Question <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Final Result Screen (Hidden until quiz finishes) -->
+                <div id="quizResultArea" class="hidden text-center py-8 space-y-5">
+                    <div class="w-20 h-20 rounded-3xl bg-gradient-to-tr from-lavender-600 to-amber-400 mx-auto flex items-center justify-center text-4xl shadow-xl">
+                        🏆
+                    </div>
+                    <div>
+                        <h4 class="text-2xl sm:text-3xl font-extrabold text-white">Quiz Completed!</h4>
+                        <p id="quizFinalMessage" class="text-lavender-200 text-base mt-2">
+                            Great job practicing with Halimatus Sadia's Redwan Method Hub!
+                        </p>
+                    </div>
+                    <div class="inline-block px-6 py-3 rounded-2xl bg-white/10 border border-white/15">
+                        <span class="text-sm text-slate-300">Final Score: </span>
+                        <span id="finalScoreDisplay" class="text-2xl font-extrabold text-amber-300">5 / 5</span>
+                    </div>
+                    <div>
+                        <button onclick="restartQuiz()" class="px-6 py-3 rounded-xl bg-lavender-600 hover:bg-lavender-500 text-white font-semibold text-sm transition">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i> Retake Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. INTERACTIVE STUDY GOAL TRACKER & VISITOR GUESTBOOK (LOCALSTORAGE)  -->
+    <!-- ===================================================================== -->
+    <section id="goals" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Left: Halimatus Sadia's Daily Study Goal Tracker -->
+                <div class="lg:col-span-6 glass-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-lavender-300">Productivity Planner</span>
+                                <h3 class="text-2xl font-bold text-white mt-1">Daily Study Goal Tracker</h3>
+                            </div>
+                            <span id="goalCounter" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                                0/0 Done
+                            </span>
+                        </div>
+
+                        <!-- Add Goal Input Form -->
+                        <form onsubmit="addStudyGoal(event)" class="flex gap-2.5 mb-6">
+                            <input 
+                                type="text" 
+                                id="newGoalInput" 
+                                placeholder="Add a study task (e.g., Revise ICT HTML Tables)..." 
+                                required
+                                class="flex-1 px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-lavender-400"
+                            >
+                            <button type="submit" class="px-5 py-3 rounded-xl bg-lavender-600 hover:bg-lavender-500 text-white font-semibold text-sm transition shrink-0">
+                                <i class="fa-solid fa-plus mr-1"></i> Add
+                            </button>
+                        </form>
+
+                        <!-- Goals List -->
+                        <ul id="studyGoalsList" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                            <!-- Goals rendered via JS -->
+                        </ul>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                        <span>Saved automatically in your browser</span>
+                        <button onclick="resetDefaultGoals()" class="text-lavender-300 hover:text-white underline">Restore Sample Goals</button>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Guestbook / Wishes for Halimatus Sadia -->
+                <div class="lg:col-span-6 glass-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="mb-6">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Classmates & Friends Corner</span>
+                            <h3 class="text-2xl font-bold text-white mt-1">Leave a Note for Halimatus Sadia</h3>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1">Send study motivation, cat emojis, or greetings to Form Shapla, Roll 608!</p>
+                        </div>
+
+                        <!-- Guestbook Form -->
+                        <form onsubmit="addGuestbookNote(event)" class="space-y-3 mb-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input 
+                                    type="text" 
+                                    id="visitorNameInput" 
+                                    placeholder="Your Name (e.g., Ayesha)" 
+                                    required
+                                    class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400"
+                                >
+                                <select id="visitorTagInput" class="px-4 py-2.5 rounded-xl bg-sunset-midnight border border-white/15 text-sm text-lavender-200 focus:outline-none focus:border-amber-400">
+                                    <option value="Form Shapla Friend 🪷">Form Shapla Friend 🪷</option>
+                                    <option value="Cat Lover 🐱">Cat Lover 🐱</option>
+                                    <option value="Redwan Method Learner 📚">Redwan Method Learner 📚</option>
+                                    <option value="Web Design Buddy 💻">Web Design Buddy 💻</option>
+                                </select>
+                            </div>
+                            <div class="flex gap-2.5">
+                                <input 
+                                    type="text" 
+                                    id="visitorMsgInput" 
+                                    placeholder="Write a kind message or study wish..." 
+                                    required
+                                    class="flex-1 px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400"
+                                >
+                                <button type="submit" class="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 hover:opacity-95 text-slate-950 font-bold text-sm transition shrink-0">
+                                    Post ✨
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Messages Feed -->
+                        <div id="guestbookList" class="space-y-3 max-h-72 overflow-y-auto pr-1">
+                            <!-- Notes rendered via JS -->
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-white/10 text-xs text-slate-400 flex items-center justify-between">
+                        <span><i class="fa-solid fa-shield-heart text-rose-400 mr-1"></i> Positive & Friendly Student Wall</span>
+                        <span id="noteCountLabel">3 Notes</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. FOOTER WITH FULL ACADEMIC CREDENTIALS                            -->
+    <!-- ===================================================================== -->
+    <footer class="border-t border-white/10 bg-sunset-midnight/90 pt-14 pb-10 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                
+                <!-- Col 1: Brand -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-lavender-600 to-amber-400 flex items-center justify-center font-serif font-bold text-white">
+                            HS
+                        </div>
+                        <span class="text-xl font-bold text-white">Halimatus Sadia</span>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Aesthetic student portfolio & Redwan Method inspired interactive ICT learning hub. Dreaming big under lavender sunset skies.
+                    </p>
+                </div>
+
+                <!-- Col 2: Student Details -->
+                <div class="space-y-2.5">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-amber-300">Student Credentials</h4>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li><i class="fa-solid fa-user text-lavender-400 w-5"></i> <strong>Name:</strong> Halimatus Sadia</li>
+                        <li><i class="fa-solid fa-spa text-rose-400 w-5"></i> <strong>Form / Section:</strong> Shapla</li>
+                        <li><i class="fa-solid fa-hashtag text-amber-400 w-5"></i> <strong>Roll Number:</strong> 608</li>
+                        <li><i class="fa-solid fa-cat text-emerald-400 w-5"></i> <strong>Favorites:</strong> Cute Cats, Journaling & HTML</li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Quick Navigation -->
+                <div class="space-y-2.5">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-lavender-300">Quick Links</h4>
+                    <div class="grid grid-cols-2 gap-2 text-sm text-slate-300">
+                        <a href="#home" class="hover:text-amber-300 transition">→ Home</a>
+                        <a href="#profile" class="hover:text-amber-300 transition">→ Academic Profile</a>
+                        <a href="#gallery" class="hover:text-amber-300 transition">→ Cats & Hobbies</a>
+                        <a href="#redwan-lab" class="hover:text-amber-300 transition">→ Redwan Method Quiz</a>
+                        <a href="#goals" class="hover:text-amber-300 transition">→ Study Goals</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>© 2026 <strong>Halimatus Sadia</strong> (Form: Shapla, Roll: 608). Crafted with 💜 & HTML/CSS/JS.</p>
+                <p class="font-bengali text-lavender-300">স্বপ্ন দেখো, শিখো এবং এগিয়ে যাও ✨</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LIGHTBOX MODAL FOR GALLERY IMAGES                                     -->
+    <!-- ===================================================================== -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox(event)">
+        <div class="relative max-w-3xl w-full glass-card rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-rose-600 text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="max-h-[70vh] overflow-hidden bg-black flex items-center justify-center">
+                <img id="lightboxImg" src="" alt="Preview" class="w-full h-auto max-h-[70vh] object-contain">
+            </div>
+            <div class="p-6 bg-sunset-midnight">
+                <h3 id="lightboxTitle" class="text-xl font-bold text-white"></h3>
+                <p id="lightboxDesc" class="text-sm text-lavender-200 mt-1.5"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification Box (Replaces alert()) -->
+    <div id="toastBox" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300">
+        <div class="px-5 py-3.5 rounded-2xl bg-lavender-700 text-white font-medium text-sm shadow-2xl border border-lavender-300/40 flex items-center gap-2.5">
+            <i class="fa-solid fa-circle-check text-amber-300"></i>
+            <span id="toastMessage">Action completed!</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT INTERACTIVITY ENGINE                                       -->
+    <!-- ===================================================================== -->
+    <script>
+        /* ---------------------------------------------------------------------
+           1. TYPING EFFECT IN HERO SECTION
+        --------------------------------------------------------------------- */
+        const passions = [
+            "Cute Cats & Purring Kittens 🐱",
+            "Redwan Method Smart Learning 📚",
+            "HTML5 & Aesthetic Web Design 💻",
+            "Lavender Sunset Journaling 🌙",
+            "Form Shapla Academic Excellence 🪷"
+        ];
+        let passionIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById("typingText");
+
+        function runTypingEffect() {
+            const currentPhrase = passions[passionIndex];
+            if (isDeleting) {
+                typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 40 : 80;
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                speed = 1800; // Pause at full word
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                passionIndex = (passionIndex + 1) % passions.length;
+                speed = 400;
+            }
+
+            setTimeout(runTypingEffect, speed);
+        }
+
+        /* ---------------------------------------------------------------------
+           2. THEME ACCENT SWITCHER (LAVENDER SUNSET <-> MIDNIGHT GOLD)
+        --------------------------------------------------------------------- */
+        let isGoldTheme = false;
+        function toggleAccentTheme() {
+            isGoldTheme = !isGoldTheme;
+            document.body.classList.toggle("theme-gold", isGoldTheme);
+            const icon = document.getElementById("themeIcon");
+            const label = document.getElementById("themeLabel");
+
+            if (isGoldTheme) {
+                icon.className = "fa-solid fa-sun text-amber-400";
+                label.textContent = "Midnight Gold";
+                showToast("Switched to Midnight Gold Theme ✨");
+            } else {
+                icon.className = "fa-solid fa-moon text-lavender-300";
+                label.textContent = "Lavender Sunset";
+                showToast("Switched to Lavender Sunset Theme 🌙");
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobileMenu");
+            menu.classList.toggle("hidden");
+        }
+
+        /* ---------------------------------------------------------------------
+           3. GALLERY CATEGORY FILTER & LIGHTBOX MODAL
+        --------------------------------------------------------------------- */
+        function filterGallery(category, btnElement) {
+            // Update active button styling
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                btn.classList.remove("bg-lavender-600", "text-white", "shadow-lg", "shadow-lavender-600/30");
+                btn.classList.add("bg-white/10", "text-lavender-100");
+            });
+            btnElement.classList.remove("bg-white/10", "text-lavender-100");
+            btnElement.classList.add("bg-lavender-600", "text-white", "shadow-lg", "shadow-lavender-600/30");
+
+            // Filter gallery items
+            const items = document.querySelectorAll(".gallery-item");
+            items.forEach(item => {
+                const itemCat = item.getAttribute("data-category");
+                if (category === "all" || itemCat === category) {
+                    item.classList.remove("hidden");
+                } else {
+                    item.classList.add("hidden");
+                }
+            });
+        }
+
+        function openLightbox(imgSrc, title, desc) {
+            const modal = document.getElementById("lightboxModal");
+            document.getElementById("lightboxImg").src = imgSrc;
+            document.getElementById("lightboxTitle").textContent = title;
+            document.getElementById("lightboxDesc").textContent = desc;
+            modal.classList.remove("hidden");
+        }
+
+        function closeLightbox(event) {
+            if (!event || event.target.id === "lightboxModal") {
+                document.getElementById("lightboxModal").classList.add("hidden");
+            }
+        }
+
+        /* ---------------------------------------------------------------------
+           4. REDWAN METHOD INTERACTIVE ICT & HTML MCQ QUIZ
+        --------------------------------------------------------------------- */
+        const quizQuestions = [
+            {
+                question: "1. Which HTML tag is used to create the largest and most important main heading on a webpage?",
+                options: ["<head>", "<h1>", "<heading>", "<h6>"],
+                correct: 1,
+                explanation: "Correct! <h1> defines the primary top-level heading, while <h6> is the smallest heading."
+            },
+            {
+                question: "2. In HTML, which attribute inside the <img> tag provides alternative text if an image fails to load?",
+                options: ["title", "src", "alt", "href"],
+                correct: 2,
+                explanation: "Spot on! The 'alt' attribute improves accessibility and displays fallback text when an image cannot load."
+            },
+            {
+                question: "3. Which HTML element is used to create an unordered (bulleted) list of hobbies like Cats, Books & Coding?",
+                options: ["<ol>", "<ul>", "<li>", "<list>"],
+                correct: 1,
+                explanation: "Great job! <ul> stands for Unordered List, and each item inside it is wrapped in <li> tags."
+            },
+            {
+                question: "4. What is the core study principle emphasized by the 'Redwan Method'?",
+                options: [
+                    "Blindly memorizing textbooks without understanding",
+                    "Breaking topics into clear concepts, visual notes & active practice",
+                    "Skipping ICT practical coding exercises",
+                    "Studying only the night before exams"
+                ],
+                correct: 1,
+                explanation: "Exactly! Concept clarity, structured visual notes, and active practice make learning permanent."
+            },
+            {
+                question: "5. Which CSS property makes card corners smoothly rounded like this aesthetic portfolio?",
+                options: ["corner-style", "border-radius", "box-round", "padding-curve"],
+                correct: 1,
+                explanation: "Awesome! 'border-radius' creates modern, soft rounded corners on cards, buttons, and images."
+            }
+        ];
+
+        let currentQIndex = 0;
+        let quizScore = 0;
+        let questionAnswered = false;
+
+        function loadQuizQuestion() {
+            questionAnswered = false;
+            const qData = quizQuestions[currentQIndex];
+
+            document.getElementById("quizProgressBadge").textContent = `Question ${currentQIndex + 1} of ${quizQuestions.length}`;
+            document.getElementById("quizScoreBadge").textContent = `Score: ${quizScore}`;
+            document.getElementById("quizQuestionText").textContent = qData.question;
+
+            const feedbackBox = document.getElementById("quizFeedbackBox");
+            feedbackBox.classList.add("hidden");
+            document.getElementById("nextQuizBtn").classList.add("hidden");
+
+            const optionsContainer = document.getElementById("quizOptionsContainer");
+            optionsContainer.innerHTML = "";
+
+            qData.options.forEach((optText, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "w-full text-left p-4 rounded-2xl bg-white/5 hover:bg-lavender-500/20 border border-white/15 text-sm sm:text-base font-medium text-lavender-100 transition flex items-center justify-between";
+                btn.innerHTML = `<span><strong class="text-amber-300 mr-2">${String.fromCharCode(65 + idx)}.</strong> ${escapeHTML(optText)}</span>`;
+                btn.onclick = () => selectQuizOption(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectQuizOption(selectedIdx, selectedBtn) {
+            if (questionAnswered) return;
+            questionAnswered = true;
+
+            const qData = quizQuestions[currentQIndex];
+            const allBtns = document.getElementById("quizOptionsContainer").querySelectorAll("button");
+            const feedbackBox = document.getElementById("quizFeedbackBox");
+
+            allBtns.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === qData.correct) {
+                    btn.classList.remove("bg-white/5", "border-white/15");
+                    btn.classList.add("bg-emerald-500/25", "border-emerald-400", "text-white");
+                    btn.innerHTML += `<i class="fa-solid fa-circle-check text-emerald-400"></i>`;
+                } else if (idx === selectedIdx) {
+                    btn.classList.remove("bg-white/5", "border-white/15");
+                    btn.classList.add("bg-rose-500/25", "border-rose-400", "text-white");
+                    btn.innerHTML += `<i class="fa-solid fa-circle-xmark text-rose-400"></i>`;
+                }
+            });
+
+            if (selectedIdx === qData.correct) {
+                quizScore++;
+                document.getElementById("quizScoreBadge").textContent = `Score: ${quizScore}`;
+                feedbackBox.className = "p-4 rounded-2xl border border-emerald-400/40 bg-emerald-500/15 text-emerald-200 text-sm leading-relaxed";
+            } else {
+                feedbackBox.className = "p-4 rounded-2xl border border-rose-400/40 bg-rose-500/15 text-rose-200 text-sm leading-relaxed";
+            }
+
+            feedbackBox.textContent = qData.explanation;
+            feedbackBox.classList.remove("hidden");
+
+            const nextBtn = document.getElementById("nextQuizBtn");
+            nextBtn.innerHTML = currentQIndex === quizQuestions.length - 1
+                ? `See Final Result <i class="fa-solid fa-trophy ml-1.5"></i>`
+                : `Next Question <i class="fa-solid fa-arrow-right ml-1.5"></i>`;
+            nextBtn.classList.remove("hidden");
+        }
+
+        function nextQuestion() {
+            currentQIndex++;
+            if (currentQIndex < quizQuestions.length) {
+                loadQuizQuestion();
+            } else {
+                document.getElementById("quizActiveArea").classList.add("hidden");
+                document.getElementById("quizResultArea").classList.remove("hidden");
+                document.getElementById("finalScoreDisplay").textContent = `${quizScore} / ${quizQuestions.length}`;
+
+                const msg = quizScore === quizQuestions.length
+                    ? "Outstanding! Full marks! Halimatus Sadia (Roll 608) would be proud! 🌟"
+                    : quizScore >= 3
+                    ? "Well done! You've got strong ICT & HTML fundamentals! 💜"
+                    : "Keep practicing with the flashcards above — you'll master it soon! 📚";
+                document.getElementById("quizFinalMessage").textContent = msg;
+            }
+        }
+
+        function restartQuiz() {
+            currentQIndex = 0;
+            quizScore = 0;
+            document.getElementById("quizResultArea").classList.add("hidden");
+            document.getElementById("quizActiveArea").classList.remove("hidden");
+            loadQuizQuestion();
+        }
+
+        /* ---------------------------------------------------------------------
+           5. STUDY GOAL TRACKER (LOCALSTORAGE PERSISTENCE)
+        --------------------------------------------------------------------- */
+        const defaultGoals = [
+            { id: 1, text: "Complete ICT Chapter 4 HTML Hyperlink & Image notes", done: true },
+            { id: 2, text: "Practice Redwan Method active recall flashcards", done: false },
+            { id: 3, text: "Feed & play with cute cats during sunset break 🐱", done: false },
+            { id: 4, text: "Write 1 page in lavender aesthetic journal 🌙", done: false }
+        ];
+
+        let studyGoals = JSON.parse(localStorage.getItem("sadia_study_goals")) || defaultGoals;
+
+        function renderStudyGoals() {
+            const list = document.getElementById("studyGoalsList");
+            list.innerHTML = "";
+
+            let completedCount = 0;
+            studyGoals.forEach(goal => {
+                if (goal.done) completedCount++;
+
+                const li = document.createElement("li");
+                li.className = "flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-lavender-400/40 transition";
+                li.innerHTML = `
+                    <button onclick="toggleGoal(${goal.id})" class="flex items-center gap-3 text-left flex-1">
+                        <span class="w-5 h-5 rounded-md flex items-center justify-center border ${goal.done ? 'bg-emerald-500 border-emerald-400 text-slate-950' : 'border-lavender-400/50'}">
+                            ${goal.done ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+                        </span>
+                        <span class="text-sm ${goal.done ? 'line-through text-slate-400' : 'text-white'}">${escapeHTML(goal.text)}</span>
+                    </button>
+                    <button onclick="deleteGoal(${goal.id})" class="text-slate-400 hover:text-rose-400 p-1 transition" title="Delete Goal">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                `;
+                list.appendChild(li);
+            });
+
+            document.getElementById("goalCounter").textContent = `${completedCount}/${studyGoals.length} Done`;
+            localStorage.setItem("sadia_study_goals", JSON.stringify(studyGoals));
+        }
+
+        function addStudyGoal(e) {
+            e.preventDefault();
+            const input = document.getElementById("newGoalInput");
+            const text = input.value.trim();
+            if (!text) return;
+
+            studyGoals.unshift({ id: Date.now(), text, done: false });
+            input.value = "";
+            renderStudyGoals();
+            showToast("New study goal added! ✨");
+        }
+
+        function toggleGoal(id) {
+            studyGoals = studyGoals.map(g => g.id === id ? { ...g, done: !g.done } : g);
+            renderStudyGoals();
+        }
+
+        function deleteGoal(id) {
+            studyGoals = studyGoals.filter(g => g.id !== id);
+            renderStudyGoals();
+        }
+
+        function resetDefaultGoals() {
+            studyGoals = [...defaultGoals];
+            renderStudyGoals();
+            showToast("Sample study goals restored!");
+        }
+
+        /* ---------------------------------------------------------------------
+           6. INTERACTIVE GUESTBOOK / NOTES WALL (LOCALSTORAGE)
+        --------------------------------------------------------------------- */
+        const defaultNotes = [
+            {
+                name: "Nusrat Jahan",
+                tag: "Form Shapla Friend 🪷",
+                message: "Best of luck Halimatus Sadia (Roll 608)! Your lavender aesthetic website looks super neat!",
+                time: "Today"
+            },
+            {
+                name: "Redwan Method Fan",
+                tag: "Redwan Method Learner 📚",
+                message: "Love the ICT flashcards and interactive HTML quiz! Keep shining in Form Shapla.",
+                time: "Yesterday"
+            },
+            {
+                name: "Mimi & Kitty",
+                tag: "Cat Lover 🐱",
+                message: "The cute cat gallery is purr-fect! 🐾✨",
+                time: "2 days ago"
+            }
+        ];
+
+        let guestbookNotes = JSON.parse(localStorage.getItem("sadia_guestbook_notes")) || defaultNotes;
+
+        function renderGuestbook() {
+            const container = document.getElementById("guestbookList");
+            container.innerHTML = "";
+
+            guestbookNotes.forEach(note => {
+                const div = document.createElement("div");
+                div.className = "p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5";
+                div.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-sm text-white">${escapeHTML(note.name)}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-lavender-500/20 text-lavender-200 border border-lavender-400/20">
+                                ${escapeHTML(note.tag)}
+                            </span>
+                        </div>
+                        <span class="text-[11px] text-slate-400">${escapeHTML(note.time)}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHTML(note.message)}</p>
+                `;
+                container.appendChild(div);
+            });
+
+            document.getElementById("noteCountLabel").textContent = `${guestbookNotes.length} Notes`;
+            localStorage.setItem("sadia_guestbook_notes", JSON.stringify(guestbookNotes));
+        }
+
+        function addGuestbookNote(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById("visitorNameInput");
+            const tagInput = document.getElementById("visitorTagInput");
+            const msgInput = document.getElementById("visitorMsgInput");
+
+            const name = nameInput.value.trim();
+            const message = msgInput.value.trim();
+            if (!name || !message) return;
+
+            guestbookNotes.unshift({
+                name,
+                tag: tagInput.value,
+                message,
+                time: "Just now"
+            });
+
+            nameInput.value = "";
+            msgInput.value = "";
+            renderGuestbook();
+            showToast("Thank you! Your note has been posted 💜");
+        }
+
+        /* ---------------------------------------------------------------------
+           7. UTILITY HELPERS (SAFE HTML ESCAPING & TOAST NOTIFICATION)
+        --------------------------------------------------------------------- */
+        function escapeHTML(str) {
+            return str.replace(/[&<>"']/g, function (match) {
+                const escapeMap = {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                };
+                return escapeMap[match];
+            });
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const box = document.getElementById("toastBox");
+            document.getElementById("toastMessage").textContent = msg;
+            box.classList.remove("hidden");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add("hidden");
+            }, 3000);
+        }
+
+        // Initialize all interactive modules on page load
+        window.addEventListener("DOMContentLoaded", () => {
+            runTypingEffect();
+            loadQuizQuestion();
+            renderStudyGoals();
+            renderGuestbook();
+        });
+    </script>
 </body>
 </html>
